@@ -1,6 +1,7 @@
-import { createPublicClient } from "../../../lib/supabaseClient";
+import { createPublicClient, isDemoMode } from "../../../lib/supabaseClient";
 import { buildShopJsonLd, getSiteUrl, shopDescription, shopTitle } from "../../../lib/seo";
 import ShopClient from "./ShopClient";
+import DemoShopLoader from "./DemoShopLoader";
 
 async function getShop(slug) {
   const supabase = createPublicClient();
@@ -36,6 +37,14 @@ export async function generateMetadata({ params }) {
   const siteUrl = getSiteUrl();
 
   if (!business) {
+    if (isDemoMode()) {
+      // Seller-created demo shops live only in the visitor's browser —
+      // server-side we only know the seed shop, so keep metadata generic.
+      return {
+        title: "Shop | DukaanLink Demo",
+        robots: { index: false, follow: false },
+      };
+    }
     return {
       title: "Shop not found | DukaanLink",
       robots: { index: false, follow: false },
@@ -72,6 +81,14 @@ export async function generateMetadata({ params }) {
 
 export default async function ShopPage({ params }) {
   const { slug } = await params;
+
+  // Demo mode: render client-side loader (reads the browser's demo store),
+  // pre-seeded with the server snapshot for instant first paint.
+  if (isDemoMode()) {
+    const { business, items } = await getShop(slug);
+    return <DemoShopLoader slug={slug} initial={{ business, items }} />;
+  }
+
   const { business, items } = await getShop(slug);
   const siteUrl = getSiteUrl();
 
