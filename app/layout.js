@@ -7,21 +7,21 @@ const siteUrl = getSiteUrl();
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "DukaanLink — Your catalog on WhatsApp.",
-    template: "%s | DukaanLink",
+    default: "Pitho Bazaar — Your catalog on WhatsApp.",
+    template: "%s | Pitho Bazaar",
   },
   description:
     "Give any local business a simple catalog link and QR. Customers order or enquire on WhatsApp with no app download.",
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "DukaanLink",
-    title: "DukaanLink — Your catalog on WhatsApp.",
+    siteName: "Pitho Bazaar",
+    title: "Pitho Bazaar — Your catalog on WhatsApp.",
     description: "Simple digital catalog + QR for local businesses. Orders and enquiries go to WhatsApp.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "DukaanLink",
+    title: "Pitho Bazaar",
     description: "Your catalog on WhatsApp.",
   },
   robots: { index: true, follow: true },

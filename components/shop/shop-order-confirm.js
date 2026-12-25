@@ -27,7 +27,7 @@ export default function ShopOrderConfirm({
         upiId,
         payeeName: businessName,
         amount: total,
-        note: businessName ? `Order ${businessName}` : "DukaanLink order",
+        note: businessName ? `Order ${businessName}` : "Pitho Bazaar order",
       }),
     [upiId, businessName, total]
   );

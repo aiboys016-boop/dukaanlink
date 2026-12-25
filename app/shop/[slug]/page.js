@@ -41,12 +41,12 @@ export async function generateMetadata({ params }) {
       // Seller-created demo shops live only in the visitor's browser —
       // server-side we only know the seed shop, so keep metadata generic.
       return {
-        title: "Shop | DukaanLink Demo",
+        title: "Shop | Pitho Bazaar Demo",
         robots: { index: false, follow: false },
       };
     }
     return {
-      title: "Shop not found | DukaanLink",
+      title: "Shop not found | Pitho Bazaar",
       robots: { index: false, follow: false },
     };
   }
@@ -66,7 +66,7 @@ export async function generateMetadata({ params }) {
       url,
       title,
       description,
-      siteName: "DukaanLink",
+      siteName: "Pitho Bazaar",
       images: image ? [{ url: image, alt: business.name }] : undefined,
     },
     twitter: {

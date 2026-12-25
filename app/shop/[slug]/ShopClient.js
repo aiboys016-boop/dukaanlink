@@ -260,7 +260,7 @@ export default function ShopClient({ business, items }) {
         )}
 
         <div className="shop-powered">
-          {t("shop.poweredBy")} <strong>DukaanLink</strong>
+          {t("shop.poweredBy")} <strong>Pitho Bazaar</strong>
           <p>{t("shop.poweredNote")}</p>
         </div>
       </main>

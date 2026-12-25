@@ -1,6 +1,6 @@
 const hi = {
   common: {
-    appName: "DukaanLink",
+    appName: "Pitho Bazaar",
     copy: "कॉपी",
     copied: "कॉपी हो गया!",
     cancel: "रद्द करें",
@@ -21,6 +21,16 @@ const hi = {
     qr: "QR कार्ड",
   },
   landing: {
+    kicker: "स्थानीय बाज़ार",
+    directoryTitle: "पिथौरागढ़ की दुकानें",
+    directorySub: "सारी स्थानीय दुकानें एक जगह। सामान देखें और सीधे WhatsApp पर ऑर्डर करें। कोई ऐप नहीं।",
+    searchPlaceholder: "दुकान या सामान खोजें",
+    shopsHeading: "आपके आस-पास की दुकानें",
+    shopsCountSuffix: "दुकानें",
+    visitShop: "दुकान देखें",
+    emptyDir: "अभी कोई दुकान नहीं है — पहली दुकान आपकी हो सकती है!",
+    emptySearch: "कुछ नहीं मिला। दूसरा शब्द आज़माएँ।",
+    ownShopTitle: "अपनी दुकान है?",
     title: "आपका कैटलॉग। ऑर्डर और पूछताछ सीधे WhatsApp पर।",
     subtitle: "ग्राहक आपका लिंक खोलते हैं, आइटम या सेवाएं देखते हैं, और संदेश भेजते हैं। कोई ऐप नहीं।",
     badgeTitle: "नया WhatsApp ऑर्डर",
@@ -74,7 +84,7 @@ const hi = {
     saveQr: "QR सेव करें",
     shareQr: "शेयर",
     qrCardScan: "{type} के लिए स्कैन करें",
-    qrCardPowered: "Powered by DukaanLink",
+    qrCardPowered: "Powered by Pitho Bazaar",
     putOnCounter: "काउंटर पर रखें",
     qrText: "ग्राहक स्कैन करके मेन्यू देखेंगे और जल्दी ऑर्डर करेंगे",
     yourLink: "आपकी दुकान का वेब लिंक",
@@ -335,7 +345,7 @@ const hi = {
     repeatAnonymous: "इस महीने {count} बार ऑर्डर किया",
   },
   shop: {
-    storeLabel: "DukaanLink स्टोर",
+    storeLabel: "Pitho Bazaar स्टोर",
     openNow: "अभी खुला है",
     closedNow: "अभी बंद है",
     closedToday: "आज बंद",

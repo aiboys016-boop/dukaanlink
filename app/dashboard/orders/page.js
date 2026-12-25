@@ -278,7 +278,7 @@ export default function OrdersPage() {
     });
     const message = buildDailySummaryMessage(
       {
-        businessName: businessName || "DukaanLink",
+        businessName: businessName || "Pitho Bazaar",
         dateLabel,
         count: todaySummary.count,
         totalSales: todaySummary.totalSales,
