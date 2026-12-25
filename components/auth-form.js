@@ -71,7 +71,7 @@ export default function AuthForm({ mode = "signin" }) {
   }
 
   return (
-    <div className="mobile-shell">
+    <div className="mobile-shell auth-shell">
       <div className="landing-topbar">
         <Link href="/" className="brand-mark">
           Pitho<span className="accent">Bazaar</span>

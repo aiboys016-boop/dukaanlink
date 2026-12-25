@@ -263,7 +263,7 @@ export default function ShopClient({ business, items }) {
 
   return (
     <div
-      className={`mobile-shell shop-shell ${cartCount > 0 ? "has-cart" : ""} ${
+      className={`mobile-shell shop-shell responsive-shop ${cartCount > 0 ? "has-cart" : ""} ${
         breakdown.hasGst ? "has-cart-breakdown" : ""
       } ${cartExpanded && breakdown.hasGst ? "has-cart-open" : ""}`}
     >

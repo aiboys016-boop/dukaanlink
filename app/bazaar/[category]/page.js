@@ -93,7 +93,7 @@ export default async function CategoryPage({ params }) {
   };
 
   return (
-    <div className="mobile-shell">
+    <div className="mobile-shell landing-shell">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

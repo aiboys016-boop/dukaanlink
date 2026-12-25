@@ -134,7 +134,7 @@ export default function LandingScreen({ sellers = [] }) {
   ];
 
   return (
-    <div className="mobile-shell">
+    <div className="mobile-shell landing-shell">
       <div className="landing-topbar">
         <div className="brand-lockup">
           <BrandMark size={32} />

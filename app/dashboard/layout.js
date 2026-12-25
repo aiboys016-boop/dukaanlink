@@ -87,7 +87,7 @@ export default function DashboardLayout({ children }) {
         : t("dashboard.pageTitle");
 
   return (
-    <div className="mobile-shell">
+    <div className="mobile-shell dashboard-shell">
       <header className="top-appbar">
         <div className="top-appbar-left">
           <div className="brand-tile">
