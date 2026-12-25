@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Fraunces, Inter, Noto_Sans_Devanagari } from "next/font/google";
+import { Fraunces, Inter, Noto_Sans_Devanagari, Noto_Serif_Devanagari } from "next/font/google";
 import { getSiteUrl } from "../lib/seo";
 import { I18nProvider } from "../components/i18n-provider";
 
@@ -19,6 +19,12 @@ const devanagari = Noto_Sans_Devanagari({
   subsets: ["devanagari"],
   display: "swap",
   variable: "--font-devanagari",
+});
+
+const devanagariSerif = Noto_Serif_Devanagari({
+  subsets: ["devanagari"],
+  display: "swap",
+  variable: "--font-deva-serif",
 });
 
 const siteUrl = getSiteUrl();
@@ -50,7 +56,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en-IN"
-      className={`${display.variable} ${body.variable} ${devanagari.variable}`}
+      className={`${display.variable} ${body.variable} ${devanagari.variable} ${devanagariSerif.variable}`}
     >
       <body>
         <I18nProvider>{children}</I18nProvider>

@@ -3975,7 +3975,7 @@ textarea {
    ============================================================ */
 
 :root {
-  --font-display: var(--font-fraunces), "Noto Serif Devanagari", Georgia, serif;
+  --font-display: var(--font-fraunces), var(--font-deva-serif), "Noto Serif Devanagari", Georgia, serif;
   --font-body: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
   --paper: #F8F5EE;
   --ink-soft: #384A42;
