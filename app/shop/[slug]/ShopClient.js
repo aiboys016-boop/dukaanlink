@@ -29,6 +29,10 @@ export default function ShopClient({ business, items }) {
   const [customerName, setCustomerName] = useState("");
   const [customerWhatsapp, setCustomerWhatsapp] = useState("");
   const [checkoutError, setCheckoutError] = useState("");
+  const [coupon, setCoupon] = useState(null);
+  const [couponInput, setCouponInput] = useState("");
+  const [couponError, setCouponError] = useState("");
+  const [availableDiscount, setAvailableDiscount] = useState(null);
   const [ordering, setOrdering] = useState(false);
   const [search, setSearch] = useState("");
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -96,6 +100,23 @@ export default function ShopClient({ business, items }) {
     });
   }
 
+  useEffect(() => {
+    let active = true;
+    supabase
+      .from("discounts")
+      .select("code, percent, expires_at")
+      .eq("business_id", business.id)
+      .eq("active", true)
+      .limit(1)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (active && data) setAvailableDiscount(data);
+      });
+    return () => {
+      active = false;
+    };
+  }, [business.id]);
+
   const cartItems = Object.entries(cart)
     .map(([key, qty]) => {
       const { itemId, variantId } = parseCartLineKey(key);
@@ -121,6 +142,27 @@ export default function ShopClient({ business, items }) {
     ? breakdown.total
     : cartItems.reduce((sum, i) => sum + i.price * i.qty, 0);
   const cartCount = cartItems.reduce((sum, i) => sum + i.qty, 0);
+  const discountAmount =
+    coupon && cartCount > 0 ? Math.round((total * Number(coupon.percent)) / 100) : 0;
+  const payableTotal = Math.max(total - discountAmount, 0);
+
+  function applyCoupon() {
+    const code = couponInput.trim().toUpperCase();
+    if (!availableDiscount) {
+      setCouponError("Is dukaan ka koi code nahi hai.");
+      return;
+    }
+    if (!code) {
+      setCouponError("Code likhein.");
+      return;
+    }
+    if (code !== String(availableDiscount.code).toUpperCase()) {
+      setCouponError("Code galat hai.");
+      return;
+    }
+    setCoupon({ code, percent: availableDiscount.percent });
+    setCouponError("");
+  }
 
   function focusCustomerWhatsapp() {
     const field = document.getElementById("customer-whatsapp");
@@ -174,7 +216,7 @@ export default function ShopClient({ business, items }) {
           menu_item_id,
           variant_id,
         })),
-        total,
+        total: payableTotal,
         customer_note: note || null,
         customer_whatsapp: isValidIndianWhatsApp(customerWhatsapp)
           ? toWhatsAppDigits(customerWhatsapp)
@@ -193,8 +235,8 @@ export default function ShopClient({ business, items }) {
       const link = buildWhatsAppOrderLink(
         business.whatsapp_number,
         cartItems,
-        total,
-        note,
+        payableTotal,
+        coupon ? `${note}${note ? " | " : ""}Coupon ${coupon.code} (${Number(coupon.percent)}% off)` : note,
         locale,
         business.name,
         businessCopy.messageType,
@@ -240,6 +282,38 @@ export default function ShopClient({ business, items }) {
           setQty={setQty}
         />
 
+        {cartCount > 0 && availableDiscount ? (
+          <div className="coupon-box">
+            {coupon ? (
+              <p className="coupon-applied">
+                ✅ {coupon.code} lagaya — {Number(coupon.percent)}% off ({`₹${discountAmount}`} bach
+                rahe hain)
+              </p>
+            ) : (
+              <>
+                <p className="coupon-hint">
+                  🎉 Code <strong>{availableDiscount.code}</strong> se {Number(availableDiscount.percent)}%
+                  off milega
+                </p>
+                <div className="coupon-row">
+                  <input
+                    value={couponInput}
+                    onChange={(e) => {
+                      setCouponInput(e.target.value.toUpperCase());
+                      setCouponError("");
+                    }}
+                    placeholder="Code likhein"
+                  />
+                  <button type="button" onClick={applyCoupon}>
+                    Lagao
+                  </button>
+                </div>
+                {couponError ? <p className="coupon-error">{couponError}</p> : null}
+              </>
+            )}
+          </div>
+        ) : null}
+
         {cartCount > 0 && (
           <>
             <ShopCheckoutExtras
@@ -268,7 +342,7 @@ export default function ShopClient({ business, items }) {
       {cartCount > 0 && (
         <ShopCartBar
           cartCount={cartCount}
-          total={total}
+          total={payableTotal}
           breakdown={breakdown}
           ordering={ordering}
           ctaLabel={businessCopy.customerCta}
@@ -284,7 +358,7 @@ export default function ShopClient({ business, items }) {
         paymentQrUrl={business.payment_qr_url}
         upiId={business.upi_id}
         businessName={business.name}
-        total={total}
+        total={payableTotal}
         cartCount={cartCount}
         ordering={ordering}
         onConfirm={placeOrder}
