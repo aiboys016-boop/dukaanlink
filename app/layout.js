@@ -1,6 +1,25 @@
 import "./globals.css";
+import { Fraunces, Inter, Noto_Sans_Devanagari } from "next/font/google";
 import { getSiteUrl } from "../lib/seo";
 import { I18nProvider } from "../components/i18n-provider";
+
+const display = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-fraunces",
+});
+
+const body = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const devanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  display: "swap",
+  variable: "--font-devanagari",
+});
 
 const siteUrl = getSiteUrl();
 
@@ -29,7 +48,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN">
+    <html
+      lang="en-IN"
+      className={`${display.variable} ${body.variable} ${devanagari.variable}`}
+    >
       <body>
         <I18nProvider>{children}</I18nProvider>
       </body>

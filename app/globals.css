@@ -1,32 +1,43 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap");
-
 :root {
-  --primary: #0b6b52;
-  --primary-strong: #074c3a;
-  --primary-soft: #12876a;
-  --primary-tint: #e6f5ef;
-  --secondary: #f2911b;
-  --secondary-text: #6b3a00;
-  --brand-peak: #eaf5f0;
-  --success: #006b2e;
-  --success-soft: #dff6e7;
-  --surface: #f4f7fb;
-  --surface-low: #eef3f8;
-  --surface-high: #e9eef4;
-  --surface-strong: #d8e3fb;
-  --card: #ffffff;
-  --ink: #111827;
-  --muted: #6b7280;
-  --line: #e1e8f0;
-  --error: #ba1a1a;
-  --error-soft: #ffdad6;
-  --whatsapp: #25d366;
-  --whatsapp-dark: #128c7e;
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 4px 16px rgba(11, 107, 82, 0.10), 0 1px 3px rgba(0, 0, 0, 0.05);
-  --radius-sm: 10px;
-  --radius: 14px;
-  --radius-lg: 18px;
+  /* ——— Pitho Bazaar premium palette ——— */
+  --primary: #0E3B2E;
+  --primary-strong: #08281F;
+  --primary-soft: #17594A;
+  --primary-tint: #E8F0EA;
+  --secondary: #B9822F;
+  --secondary-text: #5A3A0C;
+  --brand-peak: #EFF3EC;
+
+  --success: #1A6B3C;
+  --success-soft: #E4F2E7;
+  --error: #A32A21;
+  --error-soft: #FBE5E2;
+
+  --surface: #F8F5EE;
+  --surface-low: #F2EEE5;
+  --surface-high: #EDE8DD;
+  --surface-strong: #E3DCCB;
+  --card: #FFFFFF;
+  --ink: #14231D;
+  --muted: #79857E;
+  --line: #E7E1D5;
+  --line-strong: #DBD4C7;
+
+  --whatsapp: #25D366;
+  --whatsapp-dark: #128C7E;
+
+  /* ——— type ——— */
+  --font-display: "Fraunces", "Noto Serif Devanagari", Georgia, serif;
+  --font-body: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+
+  /* ——— depth: hairlines + soft warm shadow, no heavy drop ——— */
+  --shadow-sm: 0 1px 2px rgba(20, 35, 29, 0.04), 0 1px 1px rgba(20, 35, 29, 0.03);
+  --shadow-md: 0 6px 20px rgba(20, 35, 29, 0.07), 0 1px 3px rgba(20, 35, 29, 0.04);
+  --shadow-lg: 0 18px 44px rgba(20, 35, 29, 0.10), 0 2px 6px rgba(20, 35, 29, 0.04);
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
   --mobile-width: 430px;
 }
 
@@ -39,7 +50,7 @@ body {
   width: 100%;
   margin: 0;
   padding: 0;
-  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  font-family: var(--font-body);
   background: var(--surface);
   color: var(--ink);
   -webkit-tap-highlight-color: transparent;
@@ -349,8 +360,8 @@ textarea {
   min-height: 44px;
   padding: 0 0.75rem;
   border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #F9F6EF;
+  border: 1px solid #E7E1D5;
 }
 
 .copy-btn {
@@ -390,8 +401,8 @@ textarea {
   margin-left: 0.45rem;
   padding: 0.12rem 0.45rem;
   border-radius: 999px;
-  background: #fef3c7;
-  color: #92400e;
+  background: #F7EEDC;
+  color: #5A3A0C;
   font-size: 0.68rem;
   font-weight: 700;
   vertical-align: middle;
@@ -400,15 +411,15 @@ textarea {
 .action-icon.amber {
   background: #fffbeb;
   color: #d97706;
-  border: 1px solid #fde68a;
+  border: 1px solid #EBD9B4;
 }
 
 .action-chevron {
   width: 32px;
   height: 32px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #64748b;
+  background: #F2EEE5;
+  color: #79857E;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -877,7 +888,7 @@ textarea {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: #006b2e;
+  background: #1A6B3C;
   animation: pulse-dot 1.4s ease-in-out infinite;
 }
 
@@ -1230,7 +1241,7 @@ textarea {
   margin: 0 0 0.85rem;
   padding: 0.75rem 0.9rem;
   border-radius: 14px;
-  background: #eef8f6;
+  background: #F0F4ED;
   border: 1px solid rgba(0, 104, 93, 0.18);
 }
 
@@ -1244,7 +1255,7 @@ textarea {
   display: block;
   margin-top: 0.2rem;
   font-size: 0.8rem;
-  color: #475569;
+  color: #55655D;
   line-height: 1.4;
 }
 
@@ -1252,7 +1263,7 @@ textarea {
   margin-top: 0.15rem;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #64748b;
+  color: #79857E;
 }
 
 .menu-stock-line {
@@ -1272,7 +1283,7 @@ textarea {
   gap: 0.35rem;
   padding: 0.2rem;
   border-radius: 999px;
-  background: #f1f5f9;
+  background: #F2EEE5;
 }
 
 .stock-step-btn {
@@ -1283,8 +1294,8 @@ textarea {
   align-items: center;
   justify-content: center;
   background: #fff;
-  color: #0f172a;
-  border: 1px solid #e2e8f0;
+  color: #14231D;
+  border: 1px solid #E7E1D5;
 }
 
 .stock-step-btn:disabled {
@@ -1296,7 +1307,7 @@ textarea {
   text-align: center;
   font-size: 0.78rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #14231D;
 }
 
 .qty-field-row {
@@ -1327,15 +1338,15 @@ textarea {
   align-items: center;
   padding: 0.15rem 0.45rem;
   border-radius: 999px;
-  background: #ecfdf5;
+  background: #EDF4EE;
   color: #065f46;
   font-size: 0.72rem;
   font-weight: 700;
 }
 
 .shop-stock-pill.muted {
-  background: #f1f5f9;
-  color: #64748b;
+  background: #F2EEE5;
+  color: #79857E;
 }
 
 .shop-shell {
@@ -1365,7 +1376,7 @@ textarea {
   padding: 0.65rem 1rem;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #F2EEE5;
 }
 
 .shop-topbar-left {
@@ -1379,8 +1390,8 @@ textarea {
   width: 32px;
   height: 32px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #334155;
+  background: #F2EEE5;
+  color: #384A42;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1404,7 +1415,7 @@ textarea {
   margin: 0;
   font-size: 0.875rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #14231D;
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -1425,7 +1436,7 @@ textarea {
   gap: 0.35rem;
   padding: 0.3rem 0.65rem;
   border-radius: 999px;
-  background: #ecfdf5;
+  background: #EDF4EE;
   border: 1px solid #a7f3d0;
   color: #065f46;
   font-size: 0.6875rem;
@@ -1462,14 +1473,14 @@ textarea {
 
 .shop-hero {
   background: #fff;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #F2EEE5;
 }
 
 .shop-cover {
   position: relative;
   height: 176px;
   overflow: hidden;
-  background: #0f172a;
+  background: #14231D;
 }
 
 .shop-cover img {
@@ -1485,7 +1496,7 @@ textarea {
   height: 100%;
   background:
     radial-gradient(circle at 20% 20%, rgba(254, 147, 44, 0.35), transparent 45%),
-    linear-gradient(135deg, #00473f 0%, #00685d 55%, #0f172a 100%);
+    linear-gradient(135deg, #00473f 0%, #00685d 55%, #14231D 100%);
 }
 
 .shop-cover-fade {
@@ -1567,7 +1578,7 @@ textarea {
   font-size: 1.375rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #0f172a;
+  color: #14231D;
   line-height: 1.2;
 }
 
@@ -1577,20 +1588,20 @@ textarea {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.35rem;
-  color: #64748b;
+  color: #79857E;
   font-size: 0.8125rem;
   font-weight: 500;
 }
 
 .shop-meta-line .dot {
-  color: #cbd5e1;
+  color: #DBD4C7;
 }
 
 .shop-location {
   display: inline-flex;
   align-items: center;
   gap: 0.15rem;
-  color: #475569;
+  color: #55655D;
 }
 
 .shop-location svg {
@@ -1599,7 +1610,7 @@ textarea {
 
 .shop-bio {
   margin-top: 0.55rem;
-  color: #475569;
+  color: #55655D;
   font-size: 0.8125rem;
   line-height: 1.55;
 }
@@ -1607,7 +1618,7 @@ textarea {
 .shop-trust-row {
   margin-top: 0.75rem;
   padding-top: 0.75rem;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #F2EEE5;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -1624,7 +1635,7 @@ textarea {
 }
 
 .shop-trust-pill.wa {
-  background: #ecfdf5;
+  background: #EDF4EE;
   color: #065f46;
   border: 1px solid #d1fae5;
 }
@@ -1634,7 +1645,7 @@ textarea {
 }
 
 .shop-trust-pill.teal {
-  background: #e6f3f1;
+  background: #E9F0EA;
   color: var(--primary);
   border: 1px solid #cce7e2;
 }
@@ -1660,7 +1671,7 @@ textarea {
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #14231D;
 }
 
 .shop-count-pill {
@@ -1671,7 +1682,7 @@ textarea {
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
   background: rgba(226, 232, 240, 0.8);
-  color: #334155;
+  color: #384A42;
   font-size: 0.6875rem;
   font-weight: 600;
 }
@@ -1689,7 +1700,7 @@ textarea {
   padding: 0.7rem 1rem;
   border-radius: 12px;
   border: 1.5px solid rgba(0, 104, 93, 0.28);
-  background: #eef8f6;
+  background: #F0F4ED;
   color: var(--primary);
   font: inherit;
   font-size: 0.88rem;
@@ -1728,12 +1739,12 @@ textarea {
   overflow: hidden;
   flex-shrink: 0;
   background: #fff7ed;
-  border: 1px solid #f1f5f9;
+  border: 1px solid #F2EEE5;
 }
 
 .shop-item-thumb.gray {
   filter: grayscale(1);
-  background: #e2e8f0;
+  background: #E7E1D5;
 }
 
 .shop-item-thumb img {
@@ -1763,7 +1774,7 @@ textarea {
   display: grid;
   place-items: center;
   color: var(--primary);
-  background: #e6f3f1;
+  background: #E9F0EA;
 }
 
 .shop-item-dim {
@@ -1781,7 +1792,7 @@ textarea {
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #14231D;
   line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
@@ -1789,13 +1800,13 @@ textarea {
 }
 
 .shop-item-card.sold-out .shop-item-copy h4 {
-  color: #64748b;
+  color: #79857E;
   font-weight: 600;
 }
 
 .shop-item-copy p {
   margin: 0.3rem 0 0;
-  color: #64748b;
+  color: #79857E;
   font-size: 0.75rem;
   line-height: 1.35;
   display: -webkit-box;
@@ -1809,11 +1820,11 @@ textarea {
   margin-top: 0.4rem;
   font-size: 1rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #14231D;
 }
 
 .shop-item-copy strong.struck {
-  color: #94a3b8;
+  color: #A5B0A9;
   font-weight: 500;
   text-decoration: line-through;
   font-size: 0.9375rem;
@@ -1824,7 +1835,7 @@ textarea {
   min-height: 36px;
   padding: 0 0.75rem;
   border-radius: 10px;
-  background: #e6f3f1;
+  background: #E9F0EA;
   border: 1px solid rgba(0, 104, 93, 0.25);
   color: var(--primary);
   font-size: 0.8125rem;
@@ -1839,7 +1850,7 @@ textarea {
   height: 36px;
   padding: 0 0.2rem;
   border-radius: 12px;
-  background: #e6f3f1;
+  background: #E9F0EA;
   border: 1px solid rgba(45, 212, 191, 0.55);
   display: inline-flex;
   align-items: center;
@@ -1873,7 +1884,7 @@ textarea {
   border-radius: 12px;
   background: rgba(226, 232, 240, 0.95);
   border: 1px solid rgba(203, 213, 225, 0.8);
-  color: #475569;
+  color: #55655D;
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -1892,7 +1903,7 @@ textarea {
   align-items: center;
   gap: 0.35rem;
   margin-bottom: 0.55rem;
-  color: #1e293b;
+  color: #1D2E27;
   font-size: 0.8125rem;
   font-weight: 700;
 }
@@ -1905,25 +1916,25 @@ textarea {
   width: 100%;
   min-height: 44px;
   border-radius: 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E1D5;
   background: #f8f9fb;
   padding: 0.65rem 0.85rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: #1e293b;
+  color: #1D2E27;
 }
 
 .shop-powered {
   margin-top: 1.75rem;
   padding: 0 1.5rem;
   text-align: center;
-  color: #94a3b8;
+  color: #A5B0A9;
   font-size: 0.75rem;
   line-height: 1.5;
 }
 
 .shop-powered strong {
-  color: #475569;
+  color: #55655D;
 }
 
 .shop-powered p {
@@ -1959,7 +1970,7 @@ textarea {
   font-size: 1.125rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #020617;
+  color: #0B1512;
   line-height: 1.2;
 }
 
@@ -2264,7 +2275,7 @@ textarea {
   margin: 0 0 0.75rem;
   padding: 0.75rem;
   border-radius: 12px;
-  background: #e6f3f1;
+  background: #E9F0EA;
   border: 1px solid #b7e0d8;
 }
 
@@ -2272,7 +2283,7 @@ textarea {
   margin: 0;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #0f172a;
+  color: #14231D;
 }
 
 .hours-apply-actions {
@@ -2309,7 +2320,7 @@ textarea {
   padding: 0.65rem 0.85rem;
   border-radius: 14px;
   background: #fff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E1D5;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 
@@ -2326,7 +2337,7 @@ textarea {
   background: transparent;
   font-size: 0.9rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #14231D;
   min-height: 28px;
   padding: 0;
 }
@@ -2335,8 +2346,8 @@ textarea {
   width: 28px;
   height: 28px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #64748b;
+  background: #F2EEE5;
+  color: #79857E;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2372,7 +2383,7 @@ textarea {
   margin: 0;
   font-size: 1.15rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #14231D;
 }
 
 .shop-order-head .muted {
@@ -2384,7 +2395,7 @@ textarea {
   margin: 0 0 0.85rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #334155;
+  color: #384A42;
   line-height: 1.45;
 }
 
@@ -2403,9 +2414,9 @@ textarea {
   min-height: 76px;
   padding: 0.75rem 0.8rem;
   border-radius: 14px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  color: #334155;
+  border: 1px solid #E7E1D5;
+  background: #F9F6EF;
+  color: #384A42;
   font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.3;
@@ -2414,7 +2425,7 @@ textarea {
 
 .shop-order-choice.active {
   border-color: rgba(0, 104, 93, 0.45);
-  background: #eef8f6;
+  background: #F0F4ED;
   color: var(--primary);
 }
 
@@ -2446,7 +2457,7 @@ textarea {
 
 .shop-pay-upi-hint {
   margin: 0.55rem 0 0;
-  color: #64748b;
+  color: #79857E;
   font-size: 0.78rem;
   line-height: 1.4;
   font-weight: 500;
@@ -2456,9 +2467,9 @@ textarea {
   margin: 0 0 0.85rem;
   padding: 0.7rem 0.8rem;
   border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  color: #475569;
+  background: #F9F6EF;
+  border: 1px solid #E7E1D5;
+  color: #55655D;
   font-size: 0.84rem;
   line-height: 1.4;
 }
@@ -2473,12 +2484,12 @@ textarea {
   margin: 0;
   font-size: 0.88rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #14231D;
 }
 
 .shop-pay-required {
   color: #065f46;
-  background: #ecfdf5;
+  background: #EDF4EE;
   border: 1px solid #a7f3d0;
   border-radius: 12px;
   padding: 0.7rem 0.8rem;
@@ -2496,16 +2507,16 @@ textarea {
   min-height: 44px;
   padding: 0.5rem 0.65rem;
   border-radius: 12px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  color: #334155;
+  border: 1px solid #E7E1D5;
+  background: #F9F6EF;
+  color: #384A42;
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.25;
 }
 
 .shop-pay-choice.active {
-  background: #e6f3f1;
+  background: #E9F0EA;
   border-color: rgba(0, 104, 93, 0.35);
   color: var(--primary);
 }
@@ -2513,7 +2524,7 @@ textarea {
 .shop-pay-panel {
   margin-top: 0.85rem;
   padding-top: 0.85rem;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #F2EEE5;
   text-align: center;
 }
 
@@ -2531,7 +2542,7 @@ textarea {
   padding: 0.65rem;
   border-radius: 14px;
   background: #fff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E1D5;
   box-shadow: 0 1px 8px rgba(15, 23, 42, 0.06);
 }
 
@@ -2544,7 +2555,7 @@ textarea {
 
 .shop-pay-steps {
   margin: 0.75rem 0 0;
-  color: #475569;
+  color: #55655D;
   font-size: 0.78rem;
   line-height: 1.45;
   font-weight: 500;
@@ -2573,7 +2584,7 @@ textarea {
 
 .payment-mode-option.active {
   border-color: rgba(0, 104, 93, 0.35);
-  background: #eef8f6;
+  background: #F0F4ED;
   color: var(--primary);
 }
 
@@ -2599,7 +2610,7 @@ textarea {
   border-radius: 12px;
   border: 1px solid var(--line);
   background: #fff;
-  color: #334155;
+  color: #384A42;
   font: inherit;
   font-size: 0.84rem;
   font-weight: 700;
@@ -2608,7 +2619,7 @@ textarea {
 
 .choice-chip.selected {
   border-color: rgba(0, 104, 93, 0.35);
-  background: #eef8f6;
+  background: #F0F4ED;
   color: var(--primary);
 }
 
@@ -2652,9 +2663,9 @@ textarea {
 
 .shop-hours {
   margin-top: 0.85rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E1D5;
   border-radius: 12px;
-  background: #f8fafc;
+  background: #F9F6EF;
   overflow: hidden;
 }
 
@@ -2668,7 +2679,7 @@ textarea {
   gap: 0.75rem;
   font-size: 0.84rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #14231D;
   background: transparent;
 }
 
@@ -2686,7 +2697,7 @@ textarea {
   list-style: none;
   margin: 0;
   padding: 0 0.85rem 0.85rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #E7E1D5;
 }
 
 .shop-hours-list li {
@@ -2696,11 +2707,11 @@ textarea {
   gap: 0.75rem;
   padding: 0.55rem 0 0;
   font-size: 0.8125rem;
-  color: #475569;
+  color: #55655D;
 }
 
 .shop-hours-list strong {
-  color: #0f172a;
+  color: #14231D;
   font-weight: 700;
 }
 
@@ -2758,25 +2769,25 @@ textarea {
 .confirm-icon.danger {
   background: #fef2f2;
   color: #dc2626;
-  border: 1px solid #fecaca;
+  border: 1px solid #F3CFCA;
 }
 
 .confirm-modal h2 {
   margin: 0;
   font-size: 1.2rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #14231D;
 }
 
 .confirm-lead {
   margin: 0.55rem 0 0;
-  color: #334155;
+  color: #384A42;
   font-size: 0.92rem;
 }
 
 .confirm-text {
   margin: 0.45rem 0 0;
-  color: #64748b;
+  color: #79857E;
   font-size: 0.84rem;
   line-height: 1.45;
 }
@@ -2882,7 +2893,7 @@ textarea {
 
 .orders-card.cancelled {
   opacity: 0.72;
-  background: #f8fafc;
+  background: #F9F6EF;
 }
 
 .orders-top {
@@ -2914,8 +2925,8 @@ textarea {
 }
 
 .orders-badge.cancelled {
-  background: #f1f5f9;
-  color: #64748b;
+  background: #F2EEE5;
+  color: #79857E;
 }
 
 .orders-items-box {
@@ -3957,3 +3968,265 @@ textarea {
 }
 
 .coupon-error { margin-top: 0.35rem; font-size: 0.74rem; color: var(--error); }
+
+/* ============================================================
+   PREMIUM LAYER — Pitho Bazaar identity pass
+   warm ivory paper · deep pine · brass accent · editorial serif
+   ============================================================ */
+
+:root {
+  --font-display: var(--font-fraunces), "Noto Serif Devanagari", Georgia, serif;
+  --font-body: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
+  --paper: #F8F5EE;
+  --ink-soft: #384A42;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  font-feature-settings: "cv11" 1, "ss01" 1;
+  background-color: var(--paper);
+  background-image: radial-gradient(120% 70% at 50% -10%, #FDFCF8 0%, rgba(253, 252, 248, 0) 55%);
+  color: var(--ink);
+}
+
+/* ——— Editorial headings ——— */
+h1, h2, h3,
+.landing-hero-title,
+.dashboard-title,
+.shop-catalog-title,
+.seo-h1,
+.how-step-title,
+.plan-card-title,
+.seller-cta-title,
+.qr-counter-title,
+.shop-pay-title,
+.dir-card-name,
+.top-appbar-title,
+.admin-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  font-optical-sizing: auto;
+  color: var(--ink);
+}
+
+h1, .landing-hero-title {
+  letter-spacing: -0.028em;
+  font-weight: 600;
+}
+
+/* ——— Micro labels ——— */
+.fulfil-chip,
+.dir-card-badge,
+.availability-label,
+.qr-standee-label,
+.admin-pill,
+.admin-stat span,
+.stock-step-value + span {
+  letter-spacing: 0.02em;
+}
+
+.admin-stat span {
+  text-transform: uppercase;
+  font-size: 0.64rem;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+}
+
+/* ——— Numbers stay aligned ——— */
+.admin-stat p,
+.menu-price,
+.seo-item-price,
+.dir-card-cta,
+.landing-order-pill,
+.shop-pay-title {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ——— Buttons: calm, tactile, hairlined ——— */
+.primary-cta,
+.wa-cta,
+.shop-wa-btn,
+.seller-cta,
+.admin-btn.primary {
+  border-radius: 11px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14) inset, 0 2px 6px rgba(8, 40, 31, 0.18);
+  transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.primary-cta:active,
+.wa-cta:active,
+.shop-wa-btn:active,
+.seller-cta:active,
+.admin-btn:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+.secondary-cta,
+.ghost-cta,
+.dir-card-cta,
+.admin-btn {
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: var(--card);
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+}
+
+.secondary-cta:hover,
+.ghost-cta:hover,
+.admin-btn:hover:not(:disabled) {
+  border-color: var(--primary-soft);
+  background: #FDFCF9;
+}
+
+:where(.admin-btn, .primary-cta, .secondary-cta, .wa-cta, .dir-card-cta):focus-visible {
+  outline: 2px solid var(--primary-soft);
+  outline-offset: 2px;
+}
+
+/* ——— Cards: hairline first, shadow second ——— */
+.dir-card,
+.admin-card,
+.plan-card,
+.landing-hero-card,
+.shop-hero,
+.how-step {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.dir-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+/* ——— Hero surfaces get a whisper of pine, not a gradient blob ——— */
+.landing-hero-card,
+.shop-hero,
+.profile-hero {
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #FBFAF5 100%);
+}
+
+/* ——— Brass accent for premium markers ——— */
+.dir-card-badge,
+.admin-pill.star {
+  background: linear-gradient(180deg, #D8A65B 0%, #B9822F 100%);
+  color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(90, 58, 12, 0.28);
+}
+
+.dir-card-badge {
+  border: none;
+  letter-spacing: 0.02em;
+}
+
+/* ——— Inputs ——— */
+input,
+select,
+textarea,
+.admin-form-grid input,
+.admin-form-grid select,
+.admin-track input,
+.admin-search {
+  border-radius: 10px;
+  border-color: var(--line-strong);
+  background: var(--card);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.admin-form-grid input:focus,
+.admin-track input:focus {
+  outline: none;
+  border-color: var(--primary-soft);
+  box-shadow: 0 0 0 3px rgba(23, 89, 74, 0.10);
+}
+
+/* ——— Admin topbar: real app chrome ——— */
+.admin-topbar {
+  padding: 0.9rem 0 0.85rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.admin-brand {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.admin-email {
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-low);
+}
+
+.admin-tab {
+  border-radius: 9px;
+  border-color: transparent;
+  background: transparent;
+  min-height: 34px;
+  letter-spacing: -0.005em;
+}
+
+.admin-tab:hover:not(.active) {
+  background: var(--surface-low);
+}
+
+.admin-tab.active {
+  background: var(--primary);
+  box-shadow: 0 2px 6px rgba(8, 40, 31, 0.22);
+}
+
+.admin-card {
+  border-radius: 14px;
+}
+
+.admin-stat {
+  border: 1px solid var(--line);
+  box-shadow: none;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF7 100%);
+}
+
+.admin-stat p {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.admin-row-title {
+  font-size: 0.92rem;
+  letter-spacing: -0.01em;
+}
+
+.admin-track input::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+/* ——— Hairline dividers instead of boxes everywhere ——— */
+.admin-row + .admin-row {
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+
+/* ——— Scrollbars ——— */
+.admin-tabs::-webkit-scrollbar,
+.admin-chips::-webkit-scrollbar {
+  height: 0;
+}

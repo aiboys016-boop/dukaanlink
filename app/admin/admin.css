@@ -33,6 +33,7 @@
 }
 
 .admin-brand {
+  font-family: var(--font-display);
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
