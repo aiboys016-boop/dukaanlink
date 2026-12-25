@@ -163,6 +163,7 @@ const hi = {
     saveProfile: "सेव करें",
   },
   menu: {
+    mrp: "एमआरपी (काटी हुई कीमत)",
     pageTitle: "मेन्यू कैटलॉग",
     dishesOnMenu: "मेन्यू में डिशेस",
     searchPlaceholder: "आटा, चावल, तेल खोजें…",
@@ -362,6 +363,12 @@ const hi = {
     repeatAnonymous: "इस महीने {count} बार ऑर्डर किया",
   },
   shop: {
+    sortPopular: "लोकप्रिय",
+    sortPriceLow: "₹ कम से ज़्यादा",
+    sortPriceHigh: "₹ ज़्यादा से कम",
+    sortName: "अ → ज्ञ",
+    filterInStock: "स्टॉक में",
+    allItems: "सभी",
     storeLabel: "Pitho Bazaar स्टोर",
     openNow: "अभी खुला है",
     closedNow: "अभी बंद है",

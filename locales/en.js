@@ -163,6 +163,7 @@ const en = {
     saveProfile: "Save changes",
   },
   menu: {
+    mrp: "MRP (strike price)",
     pageTitle: "Menu Catalog",
     dishesOnMenu: "Dishes on Menu",
     searchPlaceholder: "Search atta, rice, oil…",
@@ -363,6 +364,12 @@ const en = {
   },
   shop: {
     storeLabel: "Pitho Bazaar Store",
+    sortPopular: "Popular",
+    sortPriceLow: "₹ Low to High",
+    sortPriceHigh: "₹ High to Low",
+    sortName: "A → Z",
+    filterInStock: "In stock",
+    allItems: "All",
     openNow: "Open Now",
     closedNow: "Closed now",
     closedToday: "Closed today",

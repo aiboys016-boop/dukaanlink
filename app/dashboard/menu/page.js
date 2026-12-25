@@ -52,6 +52,7 @@ import "./menu.css";
 const emptyItem = {
   name: "",
   price: "",
+  mrp: "",
   description: "",
   photo_url: "",
   quantity: "",
@@ -68,6 +69,7 @@ function itemToForm(item) {
   return {
     name: item.name || "",
     price: item.price == null ? "" : String(item.price),
+    mrp: item.mrp == null ? "" : String(item.mrp),
     description: item.description || "",
     photo_url: item.photo_url || "",
     quantity: item.quantity == null || item.quantity === "" ? "" : String(item.quantity),
@@ -113,6 +115,7 @@ export default function MenuPage() {
       openCreate({
         name: parsed.name || "",
         price: parsed.price == null ? "" : String(parsed.price),
+        mrp: parsed.mrp == null ? "" : String(parsed.mrp),
       });
       setPriceNeedsReview(isLowParseConfidence(parsed));
     },
@@ -321,6 +324,7 @@ export default function MenuPage() {
     const fields = {
       name: form.name,
       price: fallbackPrice,
+      mrp: !variantsEnabled && form.mrp && Number(form.mrp) > fallbackPrice ? Number(form.mrp) : null,
       description: form.description || null,
       photo_url: form.photo_url || null,
       quantity: qty,
@@ -796,6 +800,23 @@ export default function MenuPage() {
                     required
                     className={priceNeedsReview ? "price-needs-review" : undefined}
                   />
+                  <label style={{ marginTop: "0.6rem" }}>
+                    {t("menu.mrp")} <span className="muted">(optional)</span>
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={form.mrp}
+                    onChange={(e) => setForm({ ...form, mrp: e.target.value })}
+                    placeholder="MRP se zyada ho to % off dikhega"
+                  />
+                  {Number(form.mrp) > Number(form.price) && Number(form.price) > 0 ? (
+                    <p className="muted" style={{ fontSize: "0.74rem", marginTop: "0.3rem" }}>
+                      {Math.round(((Number(form.mrp) - Number(form.price)) / Number(form.mrp)) * 100)}% OFF badge
+                      dikhega
+                    </p>
+                  ) : null}
                   {priceNeedsReview ? (
                     <p className="muted" style={{ fontSize: "0.76rem", marginTop: "0.35rem", color: "#b45309" }}>
                       {t("menu.voiceCheckPrice")}
