@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getBusinessCopy } from "../../../lib/business-config";
 import { buildWhatsAppOrderLink, isValidIndianWhatsApp, toWhatsAppDigits } from "../../../lib/whatsapp";
