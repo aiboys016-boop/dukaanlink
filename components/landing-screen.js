@@ -3,7 +3,15 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, MessageCircleMore, MapPin, Store, StoreIcon } from "lucide-react";
+import {
+  CheckCircle2,
+  MessageCircleMore,
+  MapPin,
+  Store,
+  StoreIcon,
+  ShoppingBag,
+  Search,
+} from "lucide-react";
 import { LanguageToggle, useI18n } from "./i18n-provider";
 import { supabase } from "../lib/supabaseClient";
 import { BrandMark } from "./brand-logo";
@@ -18,7 +26,7 @@ function initials(name = "") {
     .toUpperCase();
 }
 
-function ShopCard({ shop, label }) {
+function ShopCard({ shop, label, itemsSuffix }) {
   const photo = shop.cover_url || shop.logo_url;
   return (
     <Link href={`/shop/${shop.slug}`} className="dir-card">
@@ -29,6 +37,11 @@ function ShopCard({ shop, label }) {
         ) : (
           <span className="dir-card-mono">{initials(shop.name)}</span>
         )}
+        {shop.itemCount > 0 ? (
+          <span className="dir-card-badge">
+            {shop.itemCount} {itemsSuffix}
+          </span>
+        ) : null}
       </div>
       <div className="dir-card-body">
         <p className="dir-card-name">{shop.name}</p>
@@ -51,6 +64,7 @@ export default function LandingScreen({ sellers = [] }) {
   const { t } = useI18n();
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("__all__");
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -58,17 +72,34 @@ export default function LandingScreen({ sellers = [] }) {
     });
   }, [router]);
 
+  const categories = useMemo(() => {
+    const map = new Map();
+    for (const shop of sellers) {
+      const key = (shop.category || "").trim();
+      if (!key) continue;
+      map.set(key, (map.get(key) || 0) + 1);
+    }
+    return [...map.entries()].sort((a, b) => b[1] - a[1]);
+  }, [sellers]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return sellers;
-    return sellers.filter((s) =>
-      [s.name, s.category, s.city, s.address]
+    return sellers.filter((shop) => {
+      if (category !== "__all__" && (shop.category || "").trim() !== category) return false;
+      if (!q) return true;
+      return [shop.name, shop.category, shop.city, shop.address]
         .filter(Boolean)
         .join(" ")
         .toLowerCase()
-        .includes(q)
-    );
-  }, [sellers, query]);
+        .includes(q);
+    });
+  }, [sellers, query, category]);
+
+  const steps = [
+    { icon: Store, title: t("landing.how1"), text: t("landing.how1Text") },
+    { icon: ShoppingBag, title: t("landing.how2"), text: t("landing.how2Text") },
+    { icon: MessageCircleMore, title: t("landing.how3"), text: t("landing.how3Text") },
+  ];
 
   return (
     <div className="mobile-shell">
@@ -107,14 +138,17 @@ export default function LandingScreen({ sellers = [] }) {
             </div>
           </div>
 
-          <input
-            className="dir-search"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("landing.searchPlaceholder")}
-            aria-label={t("landing.searchPlaceholder")}
-          />
+          <div className="dir-search-wrap">
+            <Search size={17} strokeWidth={2.3} className="dir-search-icon" />
+            <input
+              className="dir-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t("landing.searchPlaceholder")}
+              aria-label={t("landing.searchPlaceholder")}
+            />
+          </div>
         </section>
 
         <section className="dir-section">
@@ -125,6 +159,30 @@ export default function LandingScreen({ sellers = [] }) {
             </span>
           </div>
 
+          {categories.length > 0 ? (
+            <div className="dir-chips" role="group" aria-label={t("landing.shopsHeading")}>
+              <button
+                type="button"
+                className={`dir-filter ${category === "__all__" ? "active" : ""}`}
+                onClick={() => setCategory("__all__")}
+              >
+                {t("landing.allChips")}
+                <span className="dir-filter-count">{sellers.length}</span>
+              </button>
+              {categories.map(([name, count]) => (
+                <button
+                  key={name}
+                  type="button"
+                  className={`dir-filter ${category === name ? "active" : ""}`}
+                  onClick={() => setCategory(category === name ? "__all__" : name)}
+                >
+                  {name}
+                  <span className="dir-filter-count">{count}</span>
+                </button>
+              ))}
+            </div>
+          ) : null}
+
           {filtered.length === 0 ? (
             <p className="dir-empty">
               <StoreIcon size={18} strokeWidth={2.2} />
@@ -133,10 +191,33 @@ export default function LandingScreen({ sellers = [] }) {
           ) : (
             <div className="dir-grid">
               {filtered.map((shop) => (
-                <ShopCard key={shop.slug} shop={shop} label={t("landing.visitShop")} />
+                <ShopCard
+                  key={shop.slug}
+                  shop={shop}
+                  label={t("landing.visitShop")}
+                  itemsSuffix={t("landing.itemsSuffix")}
+                />
               ))}
             </div>
           )}
+        </section>
+
+        <section className="how-section">
+          <h2>{t("landing.howTitle")}</h2>
+          <ol className="how-list">
+            {steps.map(({ icon: Icon, title, text }, index) => (
+              <li key={title} className="how-step">
+                <span className="how-num">{index + 1}</span>
+                <div>
+                  <p className="how-step-title">
+                    <Icon size={15} strokeWidth={2.3} />
+                    {title}
+                  </p>
+                  <p className="how-step-text">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="seller-cta">
@@ -160,6 +241,20 @@ export default function LandingScreen({ sellers = [] }) {
             </Link>
           </p>
         </section>
+
+        <footer className="home-footer">
+          <div className="home-footer-brand">
+            <BrandMark size={26} />
+            <span className="brand-mark">
+              Pitho<span className="accent">Bazaar</span>
+            </span>
+          </div>
+          <p className="home-footer-tagline">{t("landing.footerTagline")}</p>
+          <p className="home-footer-note">{t("landing.footerNote")}</p>
+          <p className="home-footer-copy">
+            © {new Date().getFullYear()} · {t("landing.footerRights")}
+          </p>
+        </footer>
       </main>
     </div>
   );
