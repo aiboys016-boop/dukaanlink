@@ -11,6 +11,9 @@ import {
   StoreIcon,
   ShoppingBag,
   Search,
+  Star,
+  Truck,
+  Bike,
 } from "lucide-react";
 import { LanguageToggle, useI18n } from "./i18n-provider";
 import { supabase } from "../lib/supabaseClient";
@@ -27,11 +30,17 @@ function initials(name = "") {
     .toUpperCase();
 }
 
-function ShopCard({ shop, label, itemsSuffix }) {
+function ShopCard({ shop, label, itemsSuffix, featuredLabel, pickupLabel, deliveryLabel, courierLabel }) {
   const photo = resolveImage(shop.cover_url || shop.logo_url, 600);
   return (
     <Link href={`/shop/${shop.slug}`} className="dir-card">
       <div className="dir-card-photo">
+        {shop.featured ? (
+          <span className="dir-featured-tag">
+            <Star size={10} strokeWidth={2.6} />
+            {featuredLabel}
+          </span>
+        ) : null}
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={photo} alt={shop.name} loading="lazy" />
@@ -55,6 +64,28 @@ function ShopCard({ shop, label, itemsSuffix }) {
             </span>
           ) : null}
         </div>
+        {shop.fulfilment ? (
+          <div className="dir-fulfil">
+            {shop.fulfilment.local_delivery ? (
+              <span className="fulfil-chip">
+                <Bike size={10} strokeWidth={2.4} />
+                {deliveryLabel}
+              </span>
+            ) : null}
+            {shop.fulfilment.courier ? (
+              <span className="fulfil-chip">
+                <Truck size={10} strokeWidth={2.4} />
+                {courierLabel}
+              </span>
+            ) : null}
+            {shop.fulfilment.pickup && !shop.fulfilment.local_delivery && !shop.fulfilment.courier ? (
+              <span className="fulfil-chip">
+                <Store size={10} strokeWidth={2.4} />
+                {pickupLabel}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
         <span className="dir-card-cta">{label}</span>
       </div>
     </Link>
@@ -197,6 +228,10 @@ export default function LandingScreen({ sellers = [] }) {
                   shop={shop}
                   label={t("landing.visitShop")}
                   itemsSuffix={t("landing.itemsSuffix")}
+                  featuredLabel={t("landing.featuredBadge")}
+                  pickupLabel={t("landing.pickupOnly")}
+                  deliveryLabel={t("landing.localDelivery")}
+                  courierLabel={t("landing.courierBadge")}
                 />
               ))}
             </div>

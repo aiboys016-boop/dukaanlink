@@ -15,6 +15,8 @@ import {
   Printer,
   ReceiptText,
   Share2,
+  Sparkles,
+  Star,
   Store,
   UtensilsCrossed,
   XCircle,
@@ -151,6 +153,23 @@ export default function OwnerHome({
           </button>
         </div>
         <p>{businessCopy.heroSubline || t("dashboard.yourStore")}</p>
+      </div>
+
+      <div className={`plan-card ${business.plan === "pro" ? "plan-card-pro" : ""}`}>
+        <div className="plan-card-icon">
+          {business.plan === "pro" ? <Star size={17} strokeWidth={2.3} /> : <Sparkles size={17} strokeWidth={2.3} />}
+        </div>
+        <div>
+          <p className="plan-card-title">
+            {business.plan === "pro" ? "Pro plan" : "Free plan"}
+            {business.featured ? " · Featured" : ""}
+          </p>
+          <p className="plan-card-sub">
+            {business.plan === "pro"
+              ? `Agla renewal: ${business.paid_until || "—"} · homepage pe upar dikh rahe ho`
+              : "Free plan · homepage pe normal listing. Pro (₹299/mahina) se featured + upar dikhne ka option."}
+          </p>
+        </div>
       </div>
 
       <button

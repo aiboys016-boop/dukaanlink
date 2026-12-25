@@ -9,6 +9,9 @@ import {
   MessageCircle,
   Store,
   Verified,
+  Bike,
+  Truck,
+  Package,
 } from "lucide-react";
 import {
   DAY_KEYS,
@@ -34,6 +37,32 @@ export default function ShopHero({ business, businessCopy, coverSrc }) {
           <span>{t("shop.verified")}</span>
         </div>
       </div>
+
+      {business.fulfilment ? (
+        <div className="shop-fulfil-row">
+          {business.fulfilment.local_delivery ? (
+            <span className="fulfil-chip">
+              <Bike size={11} strokeWidth={2.4} />
+              {t("landing.localDelivery")}
+            </span>
+          ) : null}
+          {business.fulfilment.courier ? (
+            <span className="fulfil-chip">
+              <Truck size={11} strokeWidth={2.4} />
+              {t("landing.courierBadge")}
+            </span>
+          ) : null}
+          {business.fulfilment.pickup ? (
+            <span className="fulfil-chip">
+              <Package size={11} strokeWidth={2.4} />
+              {t("landing.pickupOnly")}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+      {business.delivery_note ? (
+        <p className="shop-fulfil-note">{business.delivery_note}</p>
+      ) : null}
 
       <div className="shop-identity">
         <div className="shop-identity-top">
