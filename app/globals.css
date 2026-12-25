@@ -3557,3 +3557,138 @@ textarea {
   color: var(--muted);
   font-size: 0.7rem;
 }
+
+/* ===== Phase 4: category SEO pages ===== */
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.crumb a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.crumb strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.seo-h1 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.seo-lede {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.seo-items {
+  margin-top: 1.5rem;
+}
+
+.seo-items h2,
+.seo-more h2 {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.55rem;
+}
+
+.seo-item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.seo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+
+.seo-item:last-child {
+  border-bottom: none;
+}
+
+.seo-item-name {
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seo-item-price {
+  color: var(--primary-strong);
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.seo-more {
+  margin-top: 1.5rem;
+}
+
+.seo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.seo-chips .dir-filter {
+  text-decoration: none;
+}
+
+.home-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.7rem;
+}
+
+.home-footer-links a {
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.drive-hint {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.drive-link-input {
+  margin-top: 0.45rem;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 0.82rem;
+  color: var(--ink);
+}

@@ -13,7 +13,7 @@ function getByPath(object, path) {
 }
 
 export function I18nProvider({ children }) {
-  const [locale, setLocale] = useState("en");
+  const [locale, setLocale] = useState("hi");
 
   useEffect(() => {
     const saved = window.localStorage.getItem("dukaanlink-locale");

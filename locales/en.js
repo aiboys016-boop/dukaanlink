@@ -42,6 +42,7 @@ const en = {
     how3Text: "Order goes straight to the shop's WhatsApp. Pay on delivery or UPI.",
     footerTagline: "Pithoragarh's local shops, all in one place.",
     footerNote: "Order on WhatsApp · No app · No commission on orders",
+    footerCategories: "All categories",
     footerRights: "Made in Pithoragarh, Uttarakhand",
     title: "Your catalog. WhatsApp orders and enquiries.",
     subtitle: "Customers open your link, browse items or services, and message you. No app.",

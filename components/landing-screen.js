@@ -15,6 +15,7 @@ import {
 import { LanguageToggle, useI18n } from "./i18n-provider";
 import { supabase } from "../lib/supabaseClient";
 import { BrandMark } from "./brand-logo";
+import { resolveImage } from "../lib/drive";
 
 function initials(name = "") {
   return name
@@ -27,7 +28,7 @@ function initials(name = "") {
 }
 
 function ShopCard({ shop, label, itemsSuffix }) {
-  const photo = shop.cover_url || shop.logo_url;
+  const photo = resolveImage(shop.cover_url || shop.logo_url, 600);
   return (
     <Link href={`/shop/${shop.slug}`} className="dir-card">
       <div className="dir-card-photo">
@@ -251,6 +252,11 @@ export default function LandingScreen({ sellers = [] }) {
           </div>
           <p className="home-footer-tagline">{t("landing.footerTagline")}</p>
           <p className="home-footer-note">{t("landing.footerNote")}</p>
+          <nav className="home-footer-links">
+            <Link href="/bazaar">{t("landing.footerCategories")}</Link>
+            <Link href="/signup">{t("landing.cta")}</Link>
+            <Link href="/signin">{t("login.switchToLogin")}</Link>
+          </nav>
           <p className="home-footer-copy">
             © {new Date().getFullYear()} · {t("landing.footerRights")}
           </p>

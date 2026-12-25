@@ -1,5 +1,6 @@
 import { createPublicClient, isDemoMode } from "../../../lib/supabaseClient";
 import { buildShopJsonLd, getSiteUrl, shopDescription, shopTitle } from "../../../lib/seo";
+import { resolveImage } from "../../../lib/drive";
 import ShopClient from "./ShopClient";
 import DemoShopLoader from "./DemoShopLoader";
 
@@ -54,7 +55,10 @@ export async function generateMetadata({ params }) {
   const title = shopTitle(business);
   const description = shopDescription(business, items.length);
   const url = `${siteUrl}/shop/${business.slug}`;
-  const image = business.cover_url || business.logo_url || items.find((i) => i.photo_url)?.photo_url;
+  const rawImage = business.cover_url || business.logo_url || items.find((i) => i.photo_url)?.photo_url;
+  const resolved = rawImage ? resolveImage(rawImage, 1200) : null;
+  // Drive links resolve to a relative proxy path — OG tags need an absolute URL.
+  const image = resolved ? (resolved.startsWith("http") ? resolved : `${siteUrl}${resolved}`) : null;
 
   return {
     title,

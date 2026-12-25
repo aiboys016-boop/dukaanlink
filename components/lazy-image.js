@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { resolveImage } from "../lib/drive";
 
 export default function LazyImage({
   src,
@@ -38,13 +39,15 @@ export default function LazyImage({
     return () => io.disconnect();
   }, [eager, visible, src]);
 
-  if (!src || failed) return null;
+  const resolved = resolveImage(src, 1200);
+
+  if (!resolved || failed) return null;
 
   return (
     <span ref={wrapRef} className="lazy-image-wrap">
       {visible ? (
         <img
-          src={src}
+          src={resolved}
           alt={alt}
           className={className}
           style={style}

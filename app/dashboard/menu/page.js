@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { resolveImage } from "../../../lib/drive";
 import { AppSkeleton } from "../../../components/skeleton-screen";
 import { supabase } from "../../../lib/supabaseClient";
 import { Boxes, Camera, Check, Pencil, Plus, Search, Trash2, X, XCircle } from "lucide-react";
@@ -616,7 +617,7 @@ export default function MenuPage() {
           {item.photo_url ? (
             <div className="menu-thumb">
               <LazyImage
-                src={item.photo_url}
+                src={resolveImage(item.photo_url, 400)}
                 style={item.in_stock ? undefined : { filter: "grayscale(1)" }}
               />
             </div>
@@ -727,7 +728,7 @@ export default function MenuPage() {
                 <div className="sheet-photo-row">
                   <div className="photo-placeholder">
                     {form.photo_url ? (
-                      <img src={form.photo_url} alt="" />
+                      <img src={resolveImage(form.photo_url, 400)} alt="" />
                     ) : (
                       <>
                         <Camera size={28} strokeWidth={2} />
@@ -749,6 +750,18 @@ export default function MenuPage() {
                     />
                     <p className="muted" style={{ fontSize: "0.8rem", marginTop: "0.35rem" }}>
                       {uploading ? "Uploading..." : t("menu.choosePhotoHint")}
+                    </p>
+                    <input
+                      className="drive-link-input"
+                      type="url"
+                      value={form.photo_url || ""}
+                      onChange={(e) => setForm({ ...form, photo_url: e.target.value })}
+                      placeholder="Google Drive link paste karein"
+                      aria-label="Google Drive photo link"
+                    />
+                    <p className="drive-hint">
+                      Drive mein <strong>Pitho_Bazaar/apni-dukan/</strong> folder banayein, photo ka
+                      link &quot;Anyone with the link&quot; karein aur yahan paste kar dein.
                     </p>
                   </div>
                 </div>
