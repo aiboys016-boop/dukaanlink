@@ -382,3 +382,55 @@
   color: var(--primary);
   border: 1px solid rgba(0, 104, 93, 0.22);
 }
+
+/* order number + UPI payment state */
+.orders-orderno {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  background: var(--surface-low);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1px 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.orders-pay-pill {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.orders-pay-pill.claimed {
+  background: var(--primary-tint);
+  color: var(--primary);
+}
+
+.orders-pay-pill.paid {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.orders-paid-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--success);
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 0.74rem;
+  font-weight: 750;
+}
+
+.orders-paid-btn em {
+  font-style: normal;
+  font-weight: 600;
+  opacity: 0.75;
+}

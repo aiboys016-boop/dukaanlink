@@ -36,6 +36,7 @@ export default function ShopClient({ business, items }) {
   const [ordering, setOrdering] = useState(false);
   const [search, setSearch] = useState("");
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [payInfo, setPayInfo] = useState(null);
   const [cartExpanded, setCartExpanded] = useState(false);
 
   const businessCopy = getBusinessCopy(business.category, locale);
@@ -207,28 +208,26 @@ export default function ShopClient({ business, items }) {
     setOrdering(true);
     setCheckoutError("");
     try {
-      const { error: insertError } = await supabase.from("orders").insert({
-        business_id: business.id,
-        items: cartItems.map(({ name, price, qty, menu_item_id, variant_id }) => ({
+      const { data: placed, error: insertError } = await supabase.rpc("place_shop_order", {
+        p_business_id: business.id,
+        p_items: cartItems.map(({ name, price, qty, menu_item_id, variant_id }) => ({
           name,
           price,
           qty,
           menu_item_id,
           variant_id,
         })),
-        total: payableTotal,
-        customer_note: note || null,
-        customer_whatsapp: isValidIndianWhatsApp(customerWhatsapp)
+        p_total: payableTotal,
+        p_name: customerName.trim() || null,
+        p_phone: isValidIndianWhatsApp(customerWhatsapp)
           ? toWhatsAppDigits(customerWhatsapp)
           : null,
-        customer_name: customerName.trim() || null,
+        p_note: note || null,
       });
-      if (insertError) {
-        setCheckoutError(
-          /customer_whatsapp|customer_name|column/i.test(insertError.message)
-            ? t("shop.schemaMissingWhatsapp")
-            : insertError.message
-        );
+      const orderRow = placed && placed.ok ? placed : null;
+      const rpcError = insertError?.message || (placed && placed.ok === false ? placed.error : "");
+      if (!orderRow && rpcError) {
+        setCheckoutError(rpcError);
         focusCustomerWhatsapp();
         return;
       }
@@ -244,6 +243,13 @@ export default function ShopClient({ business, items }) {
         customerName.trim()
       );
       window.open(link, "_blank");
+      if (business.upi_id && orderRow?.pay_token) {
+        setPayInfo({
+          token: orderRow.pay_token,
+          number: orderRow.order_number,
+          total: payableTotal,
+        });
+      }
       setCart({});
       setCartExpanded(false);
       setNote("");
@@ -281,6 +287,23 @@ export default function ShopClient({ business, items }) {
           cart={cart}
           setQty={setQty}
         />
+
+        {payInfo ? (
+          <div className="shop-pay-banner">
+            <div>
+              <strong>Pay ₹{payInfo.total} via UPI</strong>
+              <span>Order #{payInfo.number} — QR ya UPI ID se seedha dukaan ko</span>
+            </div>
+            <div className="shop-pay-actions">
+              <Link href={`/pay/${payInfo.token}`} className="shop-pay-btn">
+                <QrCode size={15} strokeWidth={2.4} /> Pay
+              </Link>
+              <button type="button" className="shop-pay-dismiss" onClick={() => setPayInfo(null)}>
+                <X size={15} strokeWidth={2.4} />
+              </button>
+            </div>
+          </div>
+        ) : null}
 
         {cartCount > 0 && availableDiscount ? (
           <div className="coupon-box">

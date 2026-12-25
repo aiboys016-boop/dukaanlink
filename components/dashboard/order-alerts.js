@@ -63,7 +63,7 @@ export default function OrderAlerts({ onBadgeChange }) {
         }
 
         const { data: recent } = await supabase
-          .from("orders")
+          .from("shop_orders")
           .select("id")
           .eq("business_id", business.id)
           .order("created_at", { ascending: false })
@@ -73,7 +73,7 @@ export default function OrderAlerts({ onBadgeChange }) {
         async function refreshBadge() {
           try {
             const { count } = await supabase
-              .from("orders")
+              .from("shop_orders")
               .select("*", { count: "exact", head: true })
               .eq("business_id", business.id)
               .not("status", "in", "(done,cancelled)");
@@ -161,7 +161,7 @@ export default function OrderAlerts({ onBadgeChange }) {
             {
               event: "INSERT",
               schema: "public",
-              table: "orders",
+              table: "shop_orders",
               filter: `business_id=eq.${business.id}`,
             },
             (payload) => handleNewOrder(payload.new)
@@ -171,7 +171,7 @@ export default function OrderAlerts({ onBadgeChange }) {
             {
               event: "UPDATE",
               schema: "public",
-              table: "orders",
+              table: "shop_orders",
               filter: `business_id=eq.${business.id}`,
             },
             (payload) => {

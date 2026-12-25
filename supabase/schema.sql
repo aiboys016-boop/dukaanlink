@@ -239,3 +239,98 @@ create policy "Owners delete menu photos" on storage.objects
   for delete using (
     bucket_id = 'menu-photos' and auth.role() = 'authenticated'
   );
+
+-- ============================================================
+-- Phase 8 — shop_orders (isolated from any other app's `orders`)
+-- ============================================================
+-- NOTE: this project is shared. The public `orders` table belongs to another
+-- application, so Pitho Bazaar keeps its own table to avoid schema collisions.
+create table if not exists shop_orders (
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references businesses(id) on delete cascade,
+  order_number int,
+  items jsonb not null default '[]'::jsonb,
+  total numeric(12,2) not null default 0,
+  status text not null default 'received',
+  customer_name text,
+  customer_whatsapp text,
+  customer_note text,
+  payment_status text not null default 'unpaid',   -- unpaid | claimed | paid
+  payment_ref text,
+  payment_claimed_at timestamptz,
+  pay_token text not null default replace(gen_random_uuid()::text, '-', ''),
+  tracking_number text,
+  courier_name text,
+  return_note text,
+  created_at timestamptz not null default now()
+);
+
+create unique index if not exists shop_orders_pay_token_key on shop_orders (pay_token);
+create index if not exists shop_orders_business_idx on shop_orders (business_id, created_at desc);
+
+-- per-shop order numbers (#1, #2, …) assigned atomically on insert
+create or replace function shop_orders_assign_number() returns trigger language plpgsql as $fn$
+declare next_no int;
+begin
+  if new.order_number is null then
+    perform pg_advisory_xact_lock(hashtext(new.business_id::text));
+    select coalesce(max(order_number), 0) + 1 into next_no from shop_orders where business_id = new.business_id;
+    new.order_number := next_no;
+  end if;
+  return new;
+end $fn$;
+
+drop trigger if exists shop_orders_number_trg on shop_orders;
+create trigger shop_orders_number_trg before insert on shop_orders
+  for each row execute function shop_orders_assign_number();
+
+alter table shop_orders enable row level security;
+
+create policy "Public can place shop orders" on shop_orders for insert to anon, authenticated with check (true);
+create policy "Owners read own shop orders" on shop_orders for select
+  using (business_id in (select id from businesses where owner_id = auth.uid()));
+create policy "Owners update own shop orders" on shop_orders for update
+  using (business_id in (select id from businesses where owner_id = auth.uid()))
+  with check (business_id in (select id from businesses where owner_id = auth.uid()));
+create policy "Admin read shop orders" on shop_orders for select
+  using (auth.jwt() ->> 'email' = 'aiboys016@gmail.com');
+create policy "Admin update shop orders" on shop_orders for update
+  using (auth.jwt() ->> 'email' = 'aiboys016@gmail.com')
+  with check (auth.jwt() ->> 'email' = 'aiboys016@gmail.com');
+
+-- buyer-facing pay page reads limited fields through these (no direct table access)
+create or replace function order_pay_info(p_token text) returns json
+  language plpgsql security definer set search_path = public as $fn$
+declare r record;
+begin
+  select o.id, o.order_number, o.total, o.payment_status, o.created_at, o.items,
+         b.name as business_name, b.upi_id, b.whatsapp_number, b.slug, b.city
+    into r
+  from shop_orders o join businesses b on b.id = o.business_id
+  where o.pay_token = p_token limit 1;
+  if not found then return null; end if;
+  return json_build_object('order_id', r.id, 'order_number', r.order_number, 'total', r.total,
+    'payment_status', r.payment_status, 'business_name', r.business_name, 'upi_id', r.upi_id,
+    'whatsapp_number', r.whatsapp_number, 'slug', r.slug, 'city', r.city,
+    'items', r.items, 'created_at', r.created_at);
+end $fn$;
+
+create or replace function claim_payment(p_token text, p_ref text default null) returns json
+  language plpgsql security definer set search_path = public as $fn$
+declare r record;
+begin
+  update shop_orders
+     set payment_status = 'claimed',
+         payment_ref = coalesce(nullif(trim(p_ref), ''), payment_ref),
+         payment_claimed_at = now()
+   where pay_token = p_token and payment_status = 'unpaid'
+  returning id, order_number, payment_status into r;
+  if r.id is null then return json_build_object('ok', false); end if;
+  return json_build_object('ok', true, 'order_number', r.order_number, 'payment_status', r.payment_status);
+end $fn$;
+
+grant execute on function order_pay_info(text) to anon, authenticated;
+grant execute on function claim_payment(text, text) to anon, authenticated;
+
+-- menu_items: strike price for the % OFF badge
+alter table menu_items add column if not exists mrp numeric(12,2);

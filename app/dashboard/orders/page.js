@@ -103,7 +103,7 @@ export default function OrdersPage() {
 
   async function loadOrders(bizId) {
     const { data } = await supabase
-      .from("orders")
+      .from("shop_orders")
       .select("*")
       .eq("business_id", bizId)
       .order("created_at", { ascending: false });
@@ -129,13 +129,30 @@ export default function OrdersPage() {
     setFlaggedByPhone(map);
   }
 
+  async function markPaid(order) {
+    await supabase.from("shop_orders").update({ payment_status: "paid" }).eq("id", order.id);
+    setOrders((prev) =>
+      prev.map((row) => (row.id === order.id ? { ...row, payment_status: "paid" } : row))
+    );
+  }
+
+  async function markUnpaid(order) {
+    await supabase
+      .from("shop_orders")
+      .update({ payment_status: "unpaid", payment_ref: null, payment_claimed_at: null })
+      .eq("id", order.id);
+    setOrders((prev) =>
+      prev.map((row) => (row.id === order.id ? { ...row, payment_status: "unpaid" } : row))
+    );
+  }
+
   async function advanceStatus(order) {
     const next = getNextOrderStatus(order.status);
     if (!next) return;
     if (next === "done") {
       await deductStockForCompletedOrder(supabase, businessId || order.business_id, order.items);
     }
-    await supabase.from("orders").update({ status: next }).eq("id", order.id);
+    await supabase.from("shop_orders").update({ status: next }).eq("id", order.id);
     setOrders((prev) =>
       prev.map((row) => (row.id === order.id ? { ...row, status: next } : row))
     );
@@ -144,7 +161,7 @@ export default function OrdersPage() {
   async function confirmCancel() {
     if (!cancelTarget || cancelling) return;
     setCancelling(true);
-    await supabase.from("orders").update({ status: "cancelled" }).eq("id", cancelTarget.id);
+    await supabase.from("shop_orders").update({ status: "cancelled" }).eq("id", cancelTarget.id);
     setOrders((prev) =>
       prev.map((row) =>
         row.id === cancelTarget.id ? { ...row, status: "cancelled" } : row
@@ -444,6 +461,13 @@ export default function OrdersPage() {
                         {t("orders.flaggedPill")}
                       </span>
                     ) : null}
+                    <span className="orders-orderno">#{order.order_number ?? "—"}</span>
+                    {order.payment_status === "claimed" ? (
+                      <span className="orders-pay-pill claimed">{t("orders.payClaimed")}</span>
+                    ) : null}
+                    {order.payment_status === "paid" ? (
+                      <span className="orders-pay-pill paid">{t("orders.payPaid")}</span>
+                    ) : null}
                   </div>
                   <div className="orders-customer-row">
                     {customerLine || phone ? (
@@ -510,6 +534,26 @@ export default function OrdersPage() {
                       <CheckCircle2 size={18} strokeWidth={2.2} />
                       {markLabel(nextStatus)}
                     </button>
+                    {order.payment_status === "claimed" ? (
+                      <button
+                        type="button"
+                        className="orders-paid-btn"
+                        onClick={() => markPaid(order)}
+                      >
+                        <IndianRupee size={15} strokeWidth={2.6} />
+                        {t("orders.markPaid")}
+                        {order.payment_ref ? <em>UTR {order.payment_ref}</em> : null}
+                      </button>
+                    ) : null}
+                    {order.payment_status === "paid" ? (
+                      <button
+                        type="button"
+                        className="orders-cancel-link"
+                        onClick={() => markUnpaid(order)}
+                      >
+                        {t("orders.undoPaid")}
+                      </button>
+                    ) : null}
                     <button
                       type="button"
                       className="orders-cancel-link"

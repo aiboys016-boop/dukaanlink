@@ -91,9 +91,9 @@ export default function AdminPage() {
         )
         .order("created_at", { ascending: false }),
       supabase
-        .from("orders")
+        .from("shop_orders")
         .select(
-          "id, business_id, customer_name, customer_whatsapp, total, status, created_at, tracking_number, courier_name, items"
+          "id, business_id, customer_name, customer_whatsapp, total, status, created_at, tracking_number, courier_name, items, order_number, payment_status, payment_ref"
         )
         .order("created_at", { ascending: false })
         .limit(200),
@@ -215,7 +215,7 @@ export default function AdminPage() {
   async function setOrderStatus(order, status) {
     setBusyId(order.id);
     const { error: updateError } = await supabase
-      .from("orders")
+      .from("shop_orders")
       .update({ status })
       .eq("id", order.id);
     if (updateError) setError(updateError.message);
@@ -229,7 +229,7 @@ export default function AdminPage() {
   async function saveTracking(order, courier, tracking) {
     setBusyId(order.id);
     const { error: updateError } = await supabase
-      .from("orders")
+      .from("shop_orders")
       .update({ courier_name: courier || null, tracking_number: tracking || null })
       .eq("id", order.id);
     if (updateError) setError(updateError.message);
@@ -392,9 +392,16 @@ export default function AdminPage() {
                   {order.customer_name || "Customer"} · {shortDate(order.created_at)}
                 </p>
               </div>
-              <span className={`admin-pill ${order.status === "cancelled" ? "pending" : "ok"}`}>
-                {order.status}
-              </span>
+              <div className="admin-pills">
+                <span className={`admin-pill ${order.status === "cancelled" ? "pending" : "ok"}`}>
+                  {order.status}
+                </span>
+                {order.payment_status === "paid" ? (
+                  <span className="admin-pill ok">paid</span>
+                ) : order.payment_status === "claimed" ? (
+                  <span className="admin-pill star">claimed</span>
+                ) : null}
+              </div>
             </div>
           ))}
           {orders.length === 0 ? <p className="admin-muted">Abhi koi order nahi.</p> : null}

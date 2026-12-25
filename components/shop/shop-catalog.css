@@ -612,3 +612,62 @@
 .list-load-more {
   grid-column: 1 / -1;
 }
+
+/* order placed → UPI pay banner */
+.shop-pay-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0 4px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--primary-soft);
+  background: var(--primary-tint);
+}
+
+.shop-pay-banner strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  color: var(--primary);
+}
+
+.shop-pay-banner span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--primary-soft);
+}
+
+.shop-pay-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.shop-pay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+
+.shop-pay-dismiss {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--primary);
+  background: transparent;
+}

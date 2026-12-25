@@ -39,7 +39,7 @@ export default function DashboardLayout({ children }) {
       if (business?.category) setCategory(business.category);
       if (business?.id) {
         const { count } = await supabase
-          .from("orders")
+          .from("shop_orders")
           .select("*", { count: "exact", head: true })
           .eq("business_id", business.id)
           .not("status", "in", "(done,cancelled)");

@@ -1,0 +1,357 @@
+/* UPI pay page — buyer facing, single column, calm */
+
+.pay-shell {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 14px 14px 40px;
+  min-height: 100vh;
+}
+
+.pay-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px 14px;
+}
+
+.pay-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.pay-brand svg {
+  color: var(--primary);
+}
+
+.pay-brand .accent {
+  color: var(--brass, #B9822F);
+}
+
+.pay-back {
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 1px;
+}
+
+.pay-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 16px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.pay-head {
+  text-align: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pay-shop {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pay-amount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.pay-amount svg {
+  color: var(--primary);
+  margin-top: 4px;
+}
+
+.pay-order {
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.pay-order strong {
+  color: var(--ink);
+  font-weight: 750;
+}
+
+.pay-state {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.pay-state strong {
+  display: block;
+  font-size: 0.84rem;
+  margin-bottom: 2px;
+}
+
+.pay-state span {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.pay-state.paid {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.pay-state.claimed {
+  background: var(--primary-tint);
+  color: var(--primary);
+}
+
+.pay-qr-wrap {
+  padding: 16px 0 6px;
+  text-align: center;
+}
+
+.pay-qr {
+  width: 210px;
+  max-width: 78%;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.pay-scan {
+  margin-top: 10px;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.pay-upi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-low);
+  border: 1px solid var(--line);
+}
+
+.pay-label {
+  display: block;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.pay-upi strong {
+  font-size: 0.85rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.pay-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 750;
+}
+
+.pay-app-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+  min-height: 46px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14) inset, 0 2px 6px rgba(8, 40, 31, 0.2);
+}
+
+.pay-items {
+  margin-top: 16px;
+  border-top: 1px dashed var(--line-strong);
+  padding-top: 12px;
+}
+
+.pay-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 0.78rem;
+  color: var(--ink-soft, #384A42);
+}
+
+.pay-item span:last-child {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.pay-item.total {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.pay-claim {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.pay-claim label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.pay-claim input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  font-size: 0.85rem;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.pay-claim-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 9px;
+  min-height: 44px;
+  border-radius: 11px;
+  border: 1px solid var(--primary);
+  background: var(--card);
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.pay-claim-btn:disabled {
+  opacity: 0.6;
+}
+
+.pay-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 0.69rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.pay-note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--primary);
+}
+
+.pay-link-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  margin-top: 12px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.pay-error {
+  margin-top: 12px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--error-soft);
+  color: var(--error);
+  font-size: 0.76rem;
+}
+
+.pay-wa {
+  display: block;
+  margin-top: 16px;
+  padding: 11px;
+  border-radius: 11px;
+  background: var(--surface-low);
+  border: 1px solid var(--line);
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-soft, #384A42);
+}
+
+.pay-foot {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.pay-invalid {
+  text-align: center;
+  padding: 28px 20px;
+}
+
+.pay-invalid h1 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.pay-invalid p {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-bottom: 16px;
+}

@@ -31,7 +31,7 @@ export default function OrderQuickReplies({ order, businessCategory, onNumberSav
     setError("");
     const normalized = toWhatsAppDigits(draftNumber);
     const { error: saveError } = await supabase
-      .from("orders")
+      .from("shop_orders")
       .update({ customer_whatsapp: normalized })
       .eq("id", order.id);
     setSaving(false);

@@ -72,7 +72,7 @@ export default function DashboardHome() {
     } else if (!loadError && data) {
       setBusiness(data);
       const { count } = await supabase
-        .from("orders")
+        .from("shop_orders")
         .select("*", { count: "exact", head: true })
         .eq("business_id", data.id)
         .not("status", "in", "(done,cancelled)");
